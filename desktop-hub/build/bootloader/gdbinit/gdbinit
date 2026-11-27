@@ -1,0 +1,2 @@
+source /home/moon/my_peripheral/desktop-hub/build/bootloader/gdbinit/symbols
+source /home/moon/my_peripheral/desktop-hub/build/bootloader/gdbinit/connect

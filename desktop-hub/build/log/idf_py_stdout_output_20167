@@ -1,0 +1,167 @@
+Command: /home/moon/.espressif/python_env/idf6.3_py3.12_env/bin/python /home/moon/esp-idf/tools/idf_monitor.py -p /dev/ttyUSB0 -b 115200 --toolchain-prefix xtensa-esp32-elf- --target esp32 --revision 0 /home/moon/my_peripheral/desktop-hub/build/main.elf /home/moon/my_peripheral/desktop-hub/build/bootloader/bootloader.elf -m /home/moon/.espressif/python_env/idf6.3_py3.12_env/bin/python /home/moon/esp-idf/tools/idf.py -p /dev/ttyUSB0 -C /home/moon/my_peripheral/desktop-hub -B /home/moon/my_peripheral/desktop-hub/build
+ets Jun  8 2016 00:22:57
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:6292
+load:0x40078000,len:15812
+load:0x40080400,len:3860
+entry 0x40080614
+[0;32mI (27) boot: ESP-IDF v6.3-dev-132-gad20ded62a2 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Nov 27 2026 20:03:15[0m
+[0;32mI (27) boot: chip revision: v1.1[0m
+[0;32mI (29) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (33) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (37) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (40) boot: Partition Table:[0m
+[0;32mI (43) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (49) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (56) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (62) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (69) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0b09ch ( 45212) map[0m
+[0;32mI (93) esp_image: segment 1: paddr=0001b0c4 vaddr=3ffb0000 size=02d90h ( 11664) load[0m
+[0;32mI (98) esp_image: segment 2: paddr=0001de5c vaddr=40080000 size=021bch (  8636) load[0m
+[0;32mI (102) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=15894h ( 88212) map[0m
+[0;32mI (137) esp_image: segment 4: paddr=000358bc vaddr=400821bc size=09924h ( 39204) load[0m
+[0;32mI (154) esp_image: segment 5: paddr=0003f1e8 vaddr=50000000 size=00028h (    40) load[0m
+[0;32mI (161) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (168) cpu_start: Multicore app[0m
+[0;32mI (176) cpu_start: GPIO 3 and 1 are used as console UART I/O pins[0m
+[0;32mI (176) cpu_start: Pro cpu start user code[0m
+[0;32mI (176) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (178) app_init: Application information:[0m
+[0;32mI (182) app_init: Project name:     main[0m
+[0;32mI (185) app_init: App version:      1[0m
+[0;32mI (189) app_init: Compile time:     Nov 27 2026 20:03:13[0m
+[0;32mI (194) app_init: ELF file SHA256:  95d615694...[0m
+[0;32mI (198) app_init: ESP-IDF:          v6.3-dev-132-gad20ded62a2[0m
+[0;32mI (204) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (207) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (211) efuse_init: Chip rev:         v1.1[0m
+[0;32mI (216) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (222) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (227) heap_init: At 3FFB3870 len 0002C790 (177 KiB): DRAM[0m
+[0;32mI (232) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (237) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (243) heap_init: At 4008Bdetected chip: generic[0m
+[0;32mI (252) spi_flash: flash io: dio[0m
+[0;33mW (255) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (268) main_task: Started on CPU0[0m
+[0;32mI (268) main_task: Calling app_main()[0m
+[0;32mI (268) I2C_SCAN: Starting I2C scan[0m
+[0;32mI (268) I2C_SCAN: SDA=GPIO21, SCL=GPIO22[0m
+urned error: ESP_ERR_NOT_FOUND
+[0;33mW (278) I2C_SCAN: Address 0x09 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (288) I2C_SCAN: Address 0x0A returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (288) I2C_SCAN: Address 0x0B returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (298) I2C_SCAN: Address 0x0C returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (308) I2C_SCAN: Address 0x0D returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (308) I2C_SCAN: Address 0x0E returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (318) I2C_SCAN: Address 0x0F returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (318) I2C_SCAN: Address 0x10 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (328) I2C_SCAN: Address 0x11 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (328) I2C_SCAN: Address 0x12 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (338) I2C_SCAN: Address 0x13 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (348) I2C_SCAN: Address 0x14 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (348) I2C_SCAN: Address 0x15 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (358) I2C_SCAN: Address 0x16 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (358) I2C_SCAN: Address 0x17 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (368) I2C_SCAN: Address 0x18 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (368) I2C_SCAN: Address 0x19 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (378) I2C_SCAN: Address 0x1A returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (388) I2C_SCAN: Address 0x1B returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (388) I2C_SCAN: Address 0x1C returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (398) I2C_SCAN: Address 0x1D returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (398) I2C_SCAN: Address 0x1E returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (408) I2C_SCAN: Address 0x1F returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (408) I2C_SCAN: Address 0x20 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (418) I2C_SCAN: Address 0x21 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (428) I2C_SCAN: Address 0x22 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (428) I2C_SCAN: Address 0x23 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (438) I2C_SCAN: Address 0x24 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (438) I2C_SCAN: Address 0x25 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (448) I2C_SCAN: Address 0x26 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (448) I2C_SCAN: Address 0x27 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (458) I2C_SCAN: Address 0x28 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (468) I2C_SCAN: Address 0x29 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (468) I2C_SCAN: Address 0x2A returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (478) I2C_SCAN: Address 0x2B returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (478) I2C_SCAN: Address 0x2C returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (488) I2C_SCAN: Address 0x2D returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (488) I2C_SCAN: Address 0x2E returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (498) I2C_SCAN: Address 0x2F returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (508) I2C_SCAN: Address 0x30 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (508) I2C_SCAN: Address 0x31 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (518) I2C_SCAN: Address 0x32 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (518) I2C_SCAN: Address 0x33 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (528) I2C_SCAN: Address 0x34 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (538) I2C_SCAN: Address 0x35 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (538) I2C_SCAN: Address 0x36 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (548) I2C_SCAN: Address 0x37 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (548) I2C_SCAN: Address 0x38 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (558) I2C_SCAN: Address 0x39 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (558) I2C_SCAN: Address 0x3A returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (568) I2C_SCAN: Address 0x3B returned error: ESP_ERR_NOT_FOUND[0m
+[0;32mI (578) I2C_SCAN: Found I2C device at address 0x3C[0m
+[0;33mW (578) I2C_SCAN: Address 0x3D returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (588) I2C_SCAN: Address 0x3E returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (588) I2C_SCAN: Address 0x3F returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (598) I2C_SCAN: Address 0x40 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (598) I2C_SCAN: Address 0x41 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (608) I2C_SCAN: Address 0x42 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (608) I2C_SCAN: Address 0x43 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (618) I2C_SCAN: Address 0x44 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (628) I2C_SCAN: Address 0x45 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (628) I2C_SCAN: Address 0x46 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (638) I2C_SCAN: Address 0x47 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (638) I2C_SCAN: Address 0x48 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (648) I2C_SCAN: Address 0x49 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (648) I2C_SCAN: Address 0x4A returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (658) I2C_SCAN: Address 0x4B returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (668) I2C_SCAN: Address 0x4C returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (668) I2C_SCAN: Address 0x4D returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (678) I2C_SCAN: Address 0x4E returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (678) I2C_SCAN: Address 0x4F returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (688) I2C_SCAN: Address 0x50 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (688) I2C_SCAN: Address 0x51 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (698) I2C_SCAN: Address 0x52 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (708) I2C_SCAN: Address 0x53 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (708) I2C_SCAN: Address 0x54 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (718) I2C_SCAN: Address 0x55 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (718) I2C_SCAN: Address 0x56 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (728) I2C_SCAN: Address 0x57 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (728) I2C_SCAN: Address 0x58 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (738) I2C_SCAN: Address 0x59 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (748) I2C_SCAN: Address 0x5A returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (748) I2C_SCAN: Address 0x5B returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (758) I2C_SCAN: Address 0x5C returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (758) I2C_SCAN: Address 0x5D returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (768) I2C_SCAN: Address 0x5E returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (768) I2C_SCAN: Address 0x5F returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (778) I2C_SCAN: Address 0x60 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (788) I2C_SCAN: Address 0x61 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (788) I2C_SCAN: Address 0x62 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (798) I2C_SCAN: Address 0x63 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (798) I2C_SCAN: Address 0x64 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (808) I2C_SCAN: Address 0x65 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (808) I2C_SCAN: Address 0x66 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (818) I2C_SCAN: Address 0x67 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (828) I2C_SCAN: Address 0x68 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (828) I2C_SCAN: Address 0x69 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (838) I2C_SCAN: Address 0x6A returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (838) I2C_SCAN: Address 0x6B returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (848) I2C_SCAN: Address 0x6C returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (848) I2C_SCAN: Address 0x6D returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (858) I2C_SCAN: Address 0x6E returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (868) I2C_SCAN: Address 0x6F returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (868) I2C_SCAN: Address 0x70 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (878) I2C_SCAN: Address 0x71 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (878) I2C_SCAN: Address 0x72 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (888) I2C_SCAN: Address 0x73 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (888) I2C_SCAN: Address 0x74 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (898) I2C_SCAN: Address 0x75 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (908) I2C_SCAN: Address 0x76 returned error: ESP_ERR_NOT_FOUND[0m
+[0;33mW (908) I2C_SCAN: Address 0x77 returned error: ESP_ERR_NOT_FOUND[0m
+[0;32mI (918) I2C_SCAN: Scan finished[0m
