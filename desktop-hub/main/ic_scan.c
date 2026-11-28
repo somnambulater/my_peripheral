@@ -277,14 +277,31 @@ static void display_received_line(const char *text)
     ESP_ERROR_CHECK(ssd1306_flush());
 }
 
-static void uart_rx_task(void *argument)
+#define FRAME_SIZE (OLED_WIDTH * OLED_PAGE_COUNT)
+#define FRAME_SYNC_1 0xAA
+#define FRAME_SYNC_2 0x55
+//uart任务  接受uart发送过来的位图
+typedef enum  //协议定义
+{
+    WAIT_SYNC_1,
+    WAIT_SYNC_2,
+    RECEIVE_DATA,
+    RECEIVE_CHECKSUM_LOW,  //小端校验和
+    RECEIVE_CHECKSUM_HIGH
+} frame_state_t;
+
+static uint8_t rx_frame[FRAME_SIZE];
+
+static void uart_frame_rx_task(void *argument)
 {
     (void)argument;
-
+    //模拟状态机
     uint8_t data[64];
-    char line_buffer[UART_LINE_MAX];
-    size_t line_length = 0;
-
+    frame_state_t state = WAIT_SYNC_1;//初状态
+    size_t frame_index = 0;//帧长字节index
+    uint16_t checksum = 0;
+    uint8_t checksum_low = 0;
+    //状态机
     while (1)
     {
         int length = uart_read_bytes(
@@ -295,27 +312,69 @@ static void uart_rx_task(void *argument)
 
         for (int i = 0; i < length; i++)
         {
-            char received = (char)data[i];
+            uint8_t received = data[i];
 
-            if (received == '\r' || received == '\n')
+            switch (state)
             {
-                if (line_length > 0)
+            case WAIT_SYNC_1:
+                if (received == FRAME_SYNC_1)
                 {
-                    line_buffer[line_length] = '\0';
-                    display_received_line(line_buffer);
+                    state = WAIT_SYNC_2;
+                }
+                break;
+
+            case WAIT_SYNC_2:
+                if (received == FRAME_SYNC_2)
+                {
+                    frame_index = 0;
+                    checksum = 0;
+                    state = RECEIVE_DATA;
+                }
+                else
+                {
+                    state = received == FRAME_SYNC_1
+                                ? WAIT_SYNC_2
+                                : WAIT_SYNC_1;
+                }
+                break;
+
+            case RECEIVE_DATA:
+                rx_frame[frame_index++] = received;
+                checksum = (uint16_t)(checksum + received);
+
+                if (frame_index == FRAME_SIZE)
+                {
+                    state = RECEIVE_CHECKSUM_LOW;
+                }
+                break;
+
+            case RECEIVE_CHECKSUM_LOW:
+                checksum_low = received;
+                state = RECEIVE_CHECKSUM_HIGH;
+                break;
+
+            case RECEIVE_CHECKSUM_HIGH:
+            {
+                uint16_t received_checksum =
+                    ((uint16_t)received << 8) | checksum_low;
+
+                if (received_checksum == checksum)
+                {
+                    memcpy(framebuffer, rx_frame, FRAME_SIZE);
+                    ESP_LOGI(TAG, "Frame received, checksum OK");
+                    ESP_ERROR_CHECK(ssd1306_flush());
+                }
+                else
+                {
+                    ESP_LOGW(TAG,
+                             "Checksum mismatch: expected 0x%04X, got 0x%04X",
+                             checksum,
+                             received_checksum);
                 }
 
-                line_length = 0;
+                state = WAIT_SYNC_1;
+                break;
             }
-            else if (line_length < UART_LINE_MAX - 1)
-            {
-                line_buffer[line_length] = received;
-                line_length++;
-            }
-            else
-            {
-                ESP_LOGW(TAG, "Input line too long, resetting buffer");
-                line_length = 0;
             }
         }
     }
@@ -337,7 +396,7 @@ void app_main(void)
     ESP_ERROR_CHECK(uart_param_config(UART_NUM_0, &uart_config));
     ESP_ERROR_CHECK(uart_driver_install(
         UART_NUM_0,
-        256,
+        2048,
         0,
         0,
         NULL,
@@ -394,12 +453,12 @@ void app_main(void)
     ESP_LOGI(TAG, "Display update finished");
 
     BaseType_t task_result = xTaskCreate(
-        uart_rx_task,
-        "uart_rx",
-        2048,
-        NULL,
-        5,
-        NULL);
+        uart_frame_rx_task,
+        "uart_frame_rx",
+        2048,  //栈深度
+        NULL,  //参数指针
+        5,  //优先级
+        NULL);  //接受指针
 
     if (task_result != pdPASS)
     {
